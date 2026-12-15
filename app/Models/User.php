@@ -21,7 +21,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role', 
     ];
+
+    // Funcion Role Admin Dibawah Ini => untuk mengecek apakah dia adalah admin?
+    
+    public function isAdmin(): bool
+    {
+    return $this->role === 'admin';
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.

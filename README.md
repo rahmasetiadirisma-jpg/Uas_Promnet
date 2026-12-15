@@ -1,39 +1,42 @@
-# SiPerdu – Sistem Perpustakaan Terpadu (Template Praktikum)
+# SiPerdu – Sistem Perpustakaan Terpadu (Template Praktikum Pertemuan 13)
 
 Template proyek praktikum **Pemrograman Internet** menggunakan **Laravel 12**.
-Repository ini berisi kondisi akhir **Pertemuan 10 (Laravel Fundamental)** dan menjadi titik awal untuk **Pertemuan 11 (MVC, Migration, Seeder, Eloquent)**.
+Repository ini berisi kondisi akhir **Pertemuan 12 (CRUD Data Buku pada POV Admin)** dan menjadi titik awal untuk **Pertemuan 13 (Authentication dengan Laravel Breeze serta Role User & Admin)**.
 
-Tampilan admin dan user sudah jadi, tetapi data buku masih statis (ditulis langsung di Blade). Pada Pertemuan 11 data tersebut akan diambil dari database.
+Pada kondisi ini semua halaman sudah membaca database, tetapi **belum ada login**. Siapa pun yang mengetik alamat `/admin/dashboard` dapat masuk ke halaman admin dan menghapus buku. Masalah inilah yang diselesaikan pada Pertemuan 13.
 
 ## Isi Template
 
 | Bagian | Isi |
 | --- | --- |
-| Routing | `routes/web.php`: halaman user dan admin dengan named route |
-| Controller | `HomeController`, `Admin/DashboardController`, `Admin/BukuController` |
+| Routing | `routes/web.php`: halaman user, dashboard admin, dan `Route::resource('buku')` |
+| Controller | `HomeController`, `Admin/DashboardController`, `Admin/BukuController` (CRUD lengkap + validasi) |
+| Model | `Kategori` (hasMany Buku), `Buku` (belongsTo Kategori), `User` (bawaan Laravel) |
+| Database | Migration `kategori` dan `buku`, `KategoriSeeder`, `BukuSeeder`, `BukuFactory` |
 | Layout Blade | `layout/user.blade.php`, `layout/admin.blade.php`, `layout/sidebar-admin.blade.php` |
-| View User | `user/home.blade.php`, `user/buku/katalog.blade.php` |
-| View Admin | `admin/dashboard.blade.php`, `admin/data-buku.blade.php` |
-| Aset | `public/assetsUser` (template Eduleb) dan `public/assetsAdmin` |
+| View User | `user/home.blade.php`, `user/buku/katalog.blade.php` (membaca database) |
+| View Admin | `admin/dashboard.blade.php`, `admin/data-buku.blade.php`, `admin/buku/*` (create, edit, show, _form) |
+| Aset | `public/assetsUser` (template Eduleb) dan `public/assetsAdmin` (Spark Admin) |
 
-| URL | Halaman |
-| --- | --- |
-| `/` | Home (POV user) |
-| `/katalog-buku` | Katalog Buku (POV user) |
-| `/admin/dashboard` | Dashboard (POV admin) |
-| `/admin/data-buku` | Data Buku (POV admin) |
+| URL | Halaman | Status saat ini |
+| --- | --- | --- |
+| `/` | Home (POV user) | Terbuka untuk umum |
+| `/katalog-buku` | Katalog Buku (POV user) | Terbuka untuk umum |
+| `/admin/dashboard` | Dashboard (POV admin) | **Masih terbuka untuk umum** |
+| `/admin/buku` | Data Buku + CRUD (POV admin) | **Masih terbuka untuk umum** |
 
 ## Kebutuhan
 
 - XAMPP (Apache + MySQL)
-- PHP **8.4 atau lebih baru** (lihat catatan versi PHP di bawah)
+- PHP **8.2 atau lebih baru** (lihat catatan versi PHP di bawah)
 - Composer
+- **Node.js 18 atau lebih baru beserta npm** (baru dipakai pada Pertemuan 13 untuk membangun tampilan Laravel Breeze). Cek dengan `node -v` dan `npm -v`.
 - Git dan VS Code
 
 ## Cara Memakai Template
 
 1. Klik tombol hijau **Use this template → Create a new repository** di halaman GitHub ini.
-2. Beri nama repository kalian, misalnya `perpustakaan-nim`, lalu klik **Create repository**.
+2. Beri nama repository kalian, misalnya `perpustakaan-auth-nim`, lalu klik **Create repository**.
 3. Clone repository kalian ke folder `htdocs`:
 
    ```bash
@@ -50,8 +53,7 @@ Tampilan admin dan user sudah jadi, tetapi data buku masih statis (ditulis langs
    php artisan key:generate
    ```
 
-5. Nyalakan **MySQL** di XAMPP, lalu buat database bernama `perpustakaan` di phpMyAdmin.
-6. Periksa bagian database di `.env` (sudah diisi untuk XAMPP bawaan):
+5. Nyalakan **MySQL** di XAMPP. Bagian database di `.env` sudah diisi untuk XAMPP bawaan:
 
    ```env
    DB_CONNECTION=mysql
@@ -62,10 +64,15 @@ Tampilan admin dan user sudah jadi, tetapi data buku masih statis (ditulis langs
    DB_PASSWORD=
    ```
 
-7. Jalankan migration bawaan dan server:
+6. Buat ulang semua tabel lalu isi data contoh (ketik `yes` jika ditanya membuat database):
 
    ```bash
-   php artisan migrate
+   php artisan migrate:fresh --seed
+   ```
+
+7. Jalankan server:
+
+   ```bash
    php artisan serve
    ```
 
@@ -75,12 +82,13 @@ Tampilan admin dan user sudah jadi, tetapi data buku masih statis (ditulis langs
 
 ## Catatan Versi PHP
 
-`composer.lock` di template ini dibuat dengan PHP 8.4. Jika `composer install` menampilkan error seperti *"requires php >=8.4.1"*, pilih salah satu:
+Jika `composer install` menampilkan error seperti *"requires php >=8.4.1"*, jalankan `composer update`. Composer akan memilih versi paket yang cocok dengan PHP kalian (Laravel 12 mendukung PHP 8.2 ke atas). Cek versi PHP dengan `php -v`.
 
-- Perbarui XAMPP ke versi dengan PHP 8.4, atau
-- Jalankan `composer update` (Composer akan memilih versi paket yang cocok dengan PHP kalian; Laravel 12 mendukung PHP 8.2 ke atas).
+Jika `php artisan serve` gagal dengan pesan *Failed to listen on 127.0.0.1:8000 (reason: ?)*, jalankan `php artisan serve --no-reload`.
 
-Cek versi PHP dengan `php -v`.
+## Catatan Front-End
+
+SiPerdu memakai Bootstrap dari folder `public/assetsUser` dan `public/assetsAdmin`, sehingga Tailwind bawaan skeleton Laravel 12 sudah dihapus dari `package.json` dan `vite.config.js`. Pada Pertemuan 13, Laravel Breeze akan memasang Tailwind versinya sendiri khusus untuk halaman login, register, dan profil.
 
 ## Masalah yang Sering Terjadi
 
@@ -89,15 +97,18 @@ Cek versi PHP dengan `php -v`.
 | `vendor/autoload.php` not found | Jalankan `composer install` |
 | No application encryption key | Jalankan `php artisan key:generate` |
 | Connection refused | Nyalakan MySQL di XAMPP |
-| Unknown database 'perpustakaan' | Buat database `perpustakaan` di phpMyAdmin |
+| Tabel tidak muncul di phpMyAdmin | Pastikan `DB_CONNECTION=mysql`, lalu `php artisan config:clear` |
+| Data buku kosong | Jalankan `php artisan migrate:fresh --seed` |
 | Perubahan `.env` tidak terbaca | Jalankan `php artisan config:clear` |
 
 ## Alur Pertemuan
 
 | Pertemuan | Materi | Status |
 | --- | --- | --- |
-| 10 | Laravel Fundamental: struktur folder, routing, controller, Blade, layouting | Isi template ini |
-| 11 | MVC, Migration, Seeder & Factory, Model & Eloquent, koneksi `.env` | Dikerjakan saat live coding |
+| 10 | Laravel Fundamental: struktur folder, routing, controller, Blade, layouting | Selesai |
+| 11 | MVC, Migration, Seeder & Factory, Model & Eloquent, koneksi `.env` | Selesai |
+| 12 | CRUD Data Buku pada POV Admin: form, validasi, simpan, ubah, hapus | Isi template ini |
+| 13 | Authentication dengan Laravel Breeze, Role User & Admin, Middleware | Dikerjakan saat live coding |
 
 ---
 

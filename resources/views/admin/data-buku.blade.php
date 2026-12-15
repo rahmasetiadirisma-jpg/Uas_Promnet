@@ -4,7 +4,7 @@
 @section('subtitle', 'Data-data buku yang tersedia di perpustakaan')
  
 @section('content')
-@include('admin._alert')
+@include('admin.buku.alert')
   <div class="table-card-custom">
     <div class="table-responsive">
       <table class="table-custom">

@@ -12,14 +12,13 @@ class Buku extends Model
     protected $table = 'buku';
  
     protected $fillable = [
-        'kategori_id',
-        'judul',
-        'penulis',
-        'penerbit',
-        'tahun_terbit',
-        'stok',
-        'cover',
-    ];
+    'kategori_id',
+    'judul',
+    'stok',
+    'cover',
+    'harga',
+    'deskripsi',
+];
  
     // Setiap buku dimiliki oleh satu kategori
     public function kategori()

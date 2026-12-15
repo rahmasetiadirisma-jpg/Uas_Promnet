@@ -13,7 +13,7 @@ class BukuController extends Controller
     {
         $buku = Buku::with('kategori')->orderBy('judul')->get();
 
-        return view('admin.data-buku', compact('buku'));
+        return view('route('admin.buku.index')', compact('buku'));
     }
 
     public function create()
@@ -40,28 +40,21 @@ class BukuController extends Controller
  */
 private function validasi(Request $request): array
 {
-    return $request->validate([
-        'kategori_id'  => 'required|exists:kategori,id',
-        'judul'        => 'required|string|max:150',
-        'penulis'      => 'required|string|max:100',
-        'penerbit'     => 'required|string|max:100',
-        'tahun_terbit' => 'required|integer|min:1901|max:' . date('Y'),
-        'stok'         => 'required|integer|min:0',
-    ], [
-        'required' => ':attribute wajib diisi.',
-        'string'   => ':attribute harus berupa teks.',
-        'integer'  => ':attribute harus berupa angka bulat.',
-        'max'      => ':attribute melebihi batas yang diizinkan.',
-        'min'      => ':attribute kurang dari batas yang diizinkan.',
-        'exists'   => 'Kategori yang dipilih tidak valid.',
-    ], [
-        'kategori_id'  => 'Kategori',
-        'judul'        => 'Judul',
-        'penulis'      => 'Penulis',
-        'penerbit'     => 'Penerbit',
-        'tahun_terbit' => 'Tahun terbit',
-        'stok'         => 'Stok',
+    $data = $request->validate([
+        'kategori_id' => 'required|exists:kategori,id',
+        'judul'       => 'required|string|max:150',
+        'deskripsi'   => 'nullable|string',
+        'harga'       => 'required|integer|min:0',
+        'stok'        => 'required|integer|min:0',
+        'cover'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
+
+    if ($request->hasFile('cover')) {
+        $data['cover'] = $request->file('cover')
+            ->store('produk', 'public');
+    }
+
+    return $data;
 }
 
 

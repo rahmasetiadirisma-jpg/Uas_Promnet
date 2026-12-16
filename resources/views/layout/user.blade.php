@@ -7,8 +7,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-	<meta name="description" content="Sistem Perpustakaan Terpadu">
-	<meta name="keywords" content="perpustakaan, buku, katalog, peminjaman, siperdu">
+	<meta name="description" content="Sistem pemesanan online Rumah Makan Kiara">
+	<meta name="keywords" content="rumah makan kiara, rumah makan sunda, menu makanan, pemesanan makanan">
 	<!-- SITE TITLE -->
 	<title>@yield('title', 'Sistem Rumah Makan Kiara')</title>
 	<!-- Latest Bootstrap min CSS -->
@@ -31,7 +31,83 @@
 	<link rel="stylesheet" href="{{ asset('assetsUser/css/animate.css') }}">
 	<!-- Style CSS -->
 	<link rel="stylesheet" href="{{ asset('assetsUser/css/style.css') }}">
+	<style>
+		.site-logo img {
+			max-height: 90px;
+			width: auto;
+		}
+
+		.nav-right-actions {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.nav-link-pill {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			padding: 10px 16px;
+			border-radius: 10px;
+			font-weight: 600;
+			text-decoration: none;
+			line-height: 1;
+			transition: 0.3s ease;
+		}
+
+		.nav-link-outline {
+			background: #fff;
+			color: #6b4b35;
+			border: 1px solid #d8b08c;
+		}
+
+		.nav-link-outline:hover {
+			background: #f8efe8;
+			color: #6b4b35;
+		}
+
+		.nav-link-solid {
+			background: #c18358;
+			color: #fff;
+			border: 1px solid #c18358;
+		}
+
+		.nav-link-solid:hover {
+			background: #a96c45;
+			color: #fff;
+		}
+
+		.nav-logout-btn {
+			border: none;
+			cursor: pointer;
+		}
+
+		@media (max-width: 1199px) {
+			.nav-right-actions {
+				justify-content: center;
+				margin-top: 15px;
+			}
+		}
+	</style>
 	@stack('styles')
+	<style>
+		/* Navbar tidak mengikuti scroll */
+		#navigation,
+		#navigation.navbar-fixed,
+		#navigation.fixed-top,
+		#navigation.sticky {
+			position: static !important;
+			top: auto !important;
+			left: auto !important;
+			right: auto !important;
+			width: 100%;
+			z-index: auto !important;
+			transform: none !important;
+		}
+	</style>
 </head>
 
 <body data-spy="scroll" data-offset="80">
@@ -61,29 +137,48 @@
 					</nav>
 				</div><!--- END Col -->
 
-				
-<div class="col-20 d-none d-xl-block text-end align-self-center">
 
-    @guest
-        <a href="{{ route('login') }}" class="header-btn">Sign In</a>
+				<div class="col-20 d-none d-xl-block text-end align-self-center">
+					<div class="nav-right-actions">
+						@guest
+						<a href="{{ route('login') }}" class="nav-link-pill nav-link-outline">
+							Sign In
+						</a>
 
-        <a href="{{ route('register') }}" class="btn_one">Sign Up</a>
-    @endguest
+						<a href="{{ route('register') }}" class="nav-link-pill nav-link-solid">
+							Sign Up
+						</a>
+						@endguest
 
-    @auth
-        <a href="{{ route('dashboard') }}" class="header-btn">Dashboard</a>
+						@auth
+						<a href="{{ route('profile.edit') }}" class="nav-link-pill nav-link-outline">
+							Profil Saya
+						</a>
 
-        <form method="POST" action="{{ route('logout') }}" class="d-inline">
-            @csrf
-            <button type="submit" class="btn_one">Logout</button>
-        </form>
-    @endauth
 
-</div><!--- END Col -->
+						<form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
+							@csrf
+							<button type="submit" class="nav-link-pill nav-link-solid nav-logout-btn">
+								Logout
+							</button>
+						</form>
+						@endauth
+					</div>
+				</div><!--- END Col -->
 
 				<ul class="mobile_menu">
 					<li><a href="{{ route('user.beranda') }}">Home</a></li>
 					<li><a href="{{ route('user.katalog-buku') }}">Menu</a></li>
+
+
+					@auth
+					<li><a href="{{ route('profile.edit') }}">Profil Saya</a></li>
+					@endauth
+
+					@guest
+					<li><a href="{{ route('login') }}">Sign In</a></li>
+					<li><a href="{{ route('register') }}">Sign Up</a></li>
+					@endguest
 				</ul>
 			</div><!--- END ROW -->
 		</div><!--- END CONTAINER -->
@@ -101,7 +196,10 @@
 				<div class="col-lg-3 col-sm-6 col-xs-12">
 					<div class="single_footer">
 						<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>
-						<p>Sistem Rumah Makan Kiara untuk memudahkan pencarian dan pemesanan makanan.</p>
+						<p>
+							Rumah Makan Kiara menyajikan aneka hidangan khas Sunda
+							dengan cita rasa rumahan dan suasana nyaman untuk keluarga.
+						</p>
 						<div class="social_profile">
 							<ul>
 								<li><a class="f_facebook" href="#"><i class="fa-solid fa-x"></i></a></li>
@@ -118,7 +216,7 @@
 						<ul>
 							<li><a href="{{ route('user.beranda') }}">Home</a></li>
 							<li><a href="{{ route('user.katalog-buku') }}">Menu</a></li>
-							<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+
 						</ul>
 					</div>
 				</div><!--- END COL -->

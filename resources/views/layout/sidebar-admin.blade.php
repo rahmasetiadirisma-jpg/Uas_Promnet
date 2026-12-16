@@ -1,55 +1,95 @@
-<!-- ==========================================
-START: Sidebar Component
-Highly polished, dark-green sticky navigation
-========================================== -->
-<div class="sidebar-wrapper" id="sidebar">
-  <!-- Brand Logo / Identity -->
-  <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-    <i class="bi bi-asterisk"></i>
-    <span>Admin SiPerdu</span>
-  </a>
-  <!-- Navigation Menu -->
-  <div class="flex-grow-1 overflow-y-auto">
-    <!-- Group: Menu -->
-    <div class="sidebar-menu-section">
-      <div class="sidebar-menu-title">Menu</div>
-      <!-- dashboard -->
-      <ul class="sidebar-menu-list">
-        <li class="sidebar-menu-item">
-          <a href="{{ route('admin.dashboard') }}" class="sidebar-menu-link {{
-request()->routeIs('admin.dashboard') ? 'active' : '' }}" id="menu-overview"
-            title="Overview">
-            <i class="bi bi-grid-fill"></i>
-            <span>Dashboard</span>
-          </a>
-        </li>
-      </ul>
-      <!-- data buku -->
-      <ul class="sidebar-menu-list">
-        <li class="sidebar-menu-item">
-          <a href="{{ route('admin.data-buku') }}" class="sidebar-menu-link {{
-request()->routeIs('admin.data-buku') ? 'active' : '' }}" id="menu-buku" title="Data
-Buku">
-            <i class="bi bi-book"></i>
-            <span>Data Buku</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
 
-  <!-- Sidebar Profile Card (Dynamic Footer) -->
-  <div class="sidebar-profile">
-    <img src="{{ asset('assetsAdmin/images/avatar.png') }}" alt="Administrator"
-      class="sidebar-profile-img"
-      onerror="this.src='https://images.unsplash.com/photo-1534528741775-
-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
-    <div class="sidebar-profile-info">
-      <div class="sidebar-profile-name">Administrator</div>
-      <div class="sidebar-profile-email">admin@email.com</div>
+<!-- SIDEBAR RUMAH MAKAN KIARA -->
+
+<div class="sidebar-wrapper" id="sidebar">
+
+    <!-- BRAND -->
+    <a href="{{ route('admin.dashboard') }}"
+        class="sidebar-brand">
+
+        <i class="bi bi-shop"></i>
+        <span>Admin RM Kiara</span>
+
+    </a>
+
+    <!-- NAVIGATION -->
+    <div class="flex-grow-1 overflow-y-auto">
+
+        <!-- MENU UTAMA -->
+        <div class="sidebar-menu-section">
+
+            <div class="sidebar-menu-title">
+                MENU UTAMA
+            </div>
+
+            <ul class="sidebar-menu-list">
+
+                <!-- DASHBOARD -->
+                <li class="sidebar-menu-item">
+
+                    <a href="{{ route('admin.dashboard') }}"
+                        class="sidebar-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </li>
+
+                <!-- MANAJEMEN MENU -->
+                <li class="sidebar-menu-item">
+
+                    <a href="{{ route('admin.buku.index') }}"
+                        class="sidebar-menu-link {{ request()->routeIs('admin.buku.*') ? 'active' : '' }}">
+
+                        <i class="bi bi-egg-fried"></i>
+                        <span>Manajemen Menu</span>
+
+                    </a>
+
+                </li>
+
+                <!-- PENJUALAN -->
+                <li class="sidebar-menu-item">
+
+                    <a href="{{ route('admin.penjualan.index') }}"
+                        class="sidebar-menu-link {{ request()->routeIs('admin.penjualan.*') ? 'active' : '' }}">
+
+                        <i class="bi bi-receipt"></i>
+                        <span>Manajemen Penjualan</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
     </div>
-  </div>
+
+    <!-- PROFILE ADMIN -->
+    <div class="sidebar-profile">
+
+        <img src="{{ asset('assetsAdmin/images/avatar.png') }}"
+            alt="Foto Profil Admin"
+            class="sidebar-profile-img">
+
+        <div class="sidebar-profile-info">
+
+            <div class="sidebar-profile-name">
+                {{ auth()->user()->name ?? 'Administrator' }}
+            </div>
+
+            <div class="sidebar-profile-email">
+                {{ auth()->user()->email ?? 'Admin Rumah Makan Kiara' }}
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
-<!-- ==========================================
-END: Sidebar Component
-========================================== -->
+
+<!-- END SIDEBAR -->

@@ -1,21 +1,21 @@
+
 <div class="row g-3 mb-4">
 
     <div class="col-md-6">
-        <label class="form-label">Nama Produk</label>
+        <label class="form-label">Nama Menu</label>
         <input type="text" name="judul"
-            value="{{ old('judul', $buku->judul) }}"
-            class="form-control @error('judul') is-invalid @enderror">
-
+               value="{{ old('judul', $buku->judul) }}"
+               class="form-control @error('judul') is-invalid @enderror"
+               required>
         @error('judul')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
 
     <div class="col-md-6">
-        <label class="form-label">Kategori Makanan</label>
-        <select name="kategori_id" class="form-select">
-            <option value="">-- Pilih kategori --</option>
-
+        <label class="form-label">Kategori Menu</label>
+        <select name="kategori_id" class="form-select" required>
+            <option value="">-- Pilih Kategori --</option>
             @foreach ($kategori as $item)
                 <option value="{{ $item->id }}"
                     @selected(old('kategori_id', $buku->kategori_id) == $item->id)>
@@ -28,29 +28,31 @@
     <div class="col-md-6">
         <label class="form-label">Harga (Rp)</label>
         <input type="number" name="harga" min="0"
-            value="{{ old('harga', $buku->harga) }}"
-            class="form-control">
+               value="{{ old('harga', $buku->harga) }}"
+               class="form-control" required>
     </div>
 
     <div class="col-md-6">
-        <label class="form-label">Stok Produk</label>
+        <label class="form-label">Stok</label>
         <input type="number" name="stok" min="0"
-            value="{{ old('stok', $buku->stok) }}"
-            class="form-control">
+               value="{{ old('stok', $buku->stok) }}"
+               class="form-control" required>
     </div>
 
     <div class="col-12">
-        <label class="form-label">Deskripsi Produk</label>
+        <label class="form-label">Deskripsi Menu</label>
         <textarea name="deskripsi" class="form-control"
-            rows="3">{{ old('deskripsi', $buku->deskripsi) }}</textarea>
+                  rows="4">{{ old('deskripsi', $buku->deskripsi) }}</textarea>
     </div>
 
     <div class="col-12">
-        <label class="form-label">Foto Produk</label>
+        <label class="form-label">Foto Menu</label>
         <input type="file" name="cover"
-            accept="image/jpeg,image/png,image/webp"
-            class="form-control">
-        <small class="text-muted">Format JPG, PNG, WEBP. Maksimal 2 MB.</small>
+               class="form-control"
+               accept="image/*">
+        @error('cover')
+            <div class="text-danger">{{ $message }}</div>
+        @enderror
     </div>
 
 </div>
